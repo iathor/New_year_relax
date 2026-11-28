@@ -105,16 +105,16 @@
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
     }
 
-    /* Tree Stage: Elevated slightly from bottom so gifts and base sit comfortably on the rug */
+    /* Tree Stage: Full-room proportional scale (no pixel cap!) so tree matches the room and fireplace on any resolution */
     .tree-stage-wrapper {
       position: relative;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       width: 100%;
       height: 100%;
-      padding-top: 5.5vh;
-      padding-bottom: 5.5vh;
+      padding-top: 5vh;
+      padding-bottom: 4.5vh;
     }
 
     .tree-box {
@@ -122,14 +122,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: min(81vh, 770px);
-      max-width: 92vw;
+      height: 86vh;
+      max-height: 87vh;
+      max-width: 90vw;
       aspect-ratio: 500 / 680;
       transition: transform 0.35s ease, filter 0.35s ease;
     }
 
     .tree-box.tree-drag-hover {
-      filter: drop-shadow(0 0 24px rgba(253, 224, 71, 0.3));
+      filter: drop-shadow(0 0 28px rgba(253, 224, 71, 0.32));
     }
 
     #treeImage {
@@ -137,7 +138,7 @@
       height: 100%;
       object-fit: contain;
       object-position: center bottom;
-      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.75));
       pointer-events: none;
       display: block;
     }
@@ -158,12 +159,12 @@
 
     .tree-ornament.empty-slot {
       opacity: 0.92;
-      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.75)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.78)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
     }
 
     /* Magnetic Snap Target Highlight */
     .tree-ornament.snap-highlight {
-      transform: translate(-50%, -54%) scale(1.38) !important;
+      transform: translate(-50%, -54%) scale(1.36) !important;
       opacity: 1 !important;
       filter: drop-shadow(0 0 14px #ffffff) drop-shadow(0 0 28px var(--snap-glow, rgba(250, 204, 21, 0.95))) !important;
       z-index: 35;
@@ -171,15 +172,15 @@
 
     /* Colored Photorealistic Ornaments */
     .ball-green {
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(34, 197, 94, 0.45));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(34, 197, 94, 0.45));
     }
 
     .ball-yellow {
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(234, 179, 8, 0.45));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(234, 179, 8, 0.45));
     }
 
     .ball-red {
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(239, 68, 68, 0.45));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(239, 68, 68, 0.45));
     }
 
     @keyframes ornamentSwing {
@@ -238,8 +239,8 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 54px;
-      height: 68px;
+      width: 58px;
+      height: 74px;
       pointer-events: none;
       z-index: 9999;
       transform: translate(-50%, -54%) scale(1.1);
@@ -293,12 +294,12 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Garland Bulbs: Visible unlit glass bulbs initially, bright glowing when .lit */
+    /* Garland Bulbs: Delicate fairy lights on branches, glowing brightly when .lit */
     .garland-bulb {
-      opacity: 0.32;
+      opacity: 0.35;
       transform-box: fill-box;
       transform-origin: center;
-      transform: scale(0.72);
+      transform: scale(0.75);
       transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
     }
 
@@ -309,24 +310,26 @@
 
     .garland-bulb.lit {
       opacity: 1;
-      transform: scale(1.15);
+      transform: scale(1.08);
       animation: bulbTwinkle 1.5s ease-in-out infinite alternate;
     }
 
     .garland-bulb.lit .bulb-halo {
-      opacity: 0.55;
+      opacity: 0.45;
     }
 
     @keyframes bulbTwinkle {
-      0% { filter: brightness(0.95) drop-shadow(0 0 4px currentColor); }
-      100% { filter: brightness(1.38) drop-shadow(0 0 11px currentColor); }
+      0% { filter: brightness(0.95) drop-shadow(0 0 3px currentColor); }
+      100% { filter: brightness(1.35) drop-shadow(0 0 8px currentColor); }
     }
 
     /* Tree Top Star: ALWAYS visible on the tree top from the start, ignites at finale and never disappears */
     #treeTopStar {
       position: absolute;
-      width: 86px;
-      height: 86px;
+      width: 13.5%;
+      aspect-ratio: 1 / 1;
+      min-width: 72px;
+      max-width: 128px;
       transform: translate(-50%, -56%) scale(1);
       opacity: 1;
       pointer-events: none;
@@ -437,15 +440,12 @@
         padding-bottom: 15vh;
       }
       .tree-box {
-        height: min(68vh, 530px);
+        height: 74vh;
+        max-height: 76vh;
       }
       .selector-ball {
         width: 44px;
         height: 56px;
-      }
-      #treeTopStar {
-        width: 66px;
-        height: 66px;
       }
     }
   </style>
@@ -536,7 +536,7 @@
               </span>
             </div>
             <p class="text-xs text-slate-400 mb-3">
-              Загрузите PNG с прозрачным фоном. Гирлянды, игрушки и звезда автоматически подстроятся под размер дерева.
+              Загрузите PNG с прозрачным фоном. Пустые поля вокруг дерева автоматически обрезаются для крупного масштаба.
             </p>
             <!-- Preview Box -->
             <div class="relative w-full h-28 rounded-xl overflow-hidden border border-white/15 mb-3 checkerboard-preview flex items-center justify-center p-1.5">
@@ -618,7 +618,7 @@
   <!-- ===================================================================== -->
   <!-- ЭКРАН 2: ГЛАВНЫЙ РАБОЧИЙ ЭКРАН                                        -->
   <!-- ===================================================================== -->
-  <main id="mainScreen" class="relative z-20 hidden w-full h-full flex-col justify-center overflow-hidden">
+  <main id="mainScreen" class="relative z-20 hidden w-full h-full flex-col justify-end overflow-hidden">
     
     <!-- Floating Top Bar: Progress & Restart Buttons -->
     <header class="fixed top-3 left-3 right-3 sm:top-4 sm:left-6 sm:right-6 z-40 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
@@ -717,7 +717,7 @@
       <span id="shatterToastText">Шар разбился! Несите аккуратнее до самой ёлки.</span>
     </div>
 
-    <!-- Center Stage: Elevated Large Christmas Tree -->
+    <!-- Center Stage: Full-Height Proportional Christmas Tree -->
     <div id="treeStage" class="tree-stage-wrapper flex-1 min-h-0 px-2">
       <div id="treeContainer" class="tree-box">
         <!-- Main PNG Tree -->
@@ -731,14 +731,14 @@
 
         <!-- Magnetic Connection Line SVG -->
         <svg id="magneticLineSvg" class="absolute inset-0 w-full h-full pointer-events-none z-30" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <line id="magneticPullLine" x1="0" y1="0" x2="0" y2="0" stroke="rgba(255,255,255,0)" stroke-width="0.6" stroke-dasharray="1.5 1.2" />
+          <line id="magneticPullLine" x1="0" y1="0" x2="0" y2="0" stroke="rgba(255,255,255,0)" stroke-width="0.5" stroke-dasharray="1.5 1.2" />
         </svg>
 
         <!-- Ornaments Layer (Photorealistic Empty and Colored Balls) -->
         <div id="ornamentsLayer" class="absolute inset-0 w-full h-full z-25 pointer-events-none"></div>
 
         <!-- Tree Top Star: Always present on the tree apex from the start, lights up at finale and never disappears -->
-        <div id="treeTopStar" style="left: 50%; top: 4%;">
+        <div id="treeTopStar" style="left: 50%; top: 3%;">
           <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
             <defs>
               <!-- Unlit Metallic Gold/Ruby Faceted Gradient -->
@@ -796,7 +796,7 @@
       </div>
     </div>
 
-    <!-- Bottom-Left Control Panel: 3 Photorealistic Glass Ornaments (Moved to the Left!) -->
+    <!-- Bottom-Left Control Panel: 3 Photorealistic Glass Ornaments -->
     <aside
       id="controlPanel"
       class="fixed bottom-2.5 left-2.5 right-2.5 sm:right-auto sm:bottom-5 sm:left-6 z-40 glass-panel rounded-3xl p-2.5 sm:p-3.5 sm:w-[415px] transition-all duration-500"
@@ -1050,12 +1050,12 @@
           red: '',
           empty: ''
         },
-        ornaments: [], // { id, xPct, yPct, color: null | 'green' | 'yellow' | 'red', el }
+        ornaments: [],
         treeProfile: {
           apexX: 50,
-          apexY: 4,
+          apexY: 3.5,
           foliageTopY: 9,
-          foliageBottomY: 78,
+          foliageBottomY: 79,
           rows: []
         },
         drag: {
@@ -1067,7 +1067,7 @@
           lastX: 0,
           lastY: 0,
           lastTime: 0,
-          smoothedSpeed: 0, // px per ms
+          smoothedSpeed: 0,
           tiltDeg: 0,
           x: 0,
           y: 0,
@@ -1079,7 +1079,6 @@
         toastTimer: null
       };
 
-      // Speed threshold in px/ms: moving faster than 2.85 px/ms (~2850 px/sec) shatters the fragile glass ball
       const MAX_SAFE_SPEED_PX_PER_MS = 2.85;
 
       const COLOR_META = {
@@ -1202,7 +1201,7 @@
       const restartFinalBtn = document.getElementById('restartFinalBtn');
       const repeatSameSettingsBtn = document.getElementById('repeatSameSettingsBtn');
 
-      // --- Web Audio Synthesizer (Festive Chimes & Realistic Glass Shatter) ---
+      // --- Web Audio Synthesizer ---
       let audioCtx = null;
       function getAudioContext() {
         if (!state.soundEnabled) return null;
@@ -1245,7 +1244,6 @@
         const ctx = getAudioContext();
         if (!ctx) return;
         try {
-          // 1. High-passed white noise burst for glass crash
           const bufferSize = ctx.sampleRate * 0.24;
           const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
           const output = noiseBuffer.getChannelData(0);
@@ -1269,7 +1267,6 @@
           whiteNoise.start();
         } catch (e) {}
 
-        // 2. High-pitched crystalline shard tinkles
         const shardFreqs = [2480, 3120, 1960, 3680, 2790, 4150, 2210];
         shardFreqs.forEach(function (f, idx) {
           playTone(f, 0.08 + Math.random() * 0.07, idx * 24 + Math.random() * 18, 'sine', 0.045);
@@ -1348,7 +1345,6 @@
           const angle = (Math.PI * 2 * i) / shardCount + (Math.random() - 0.5) * 0.45;
           const speed = 2.2 + Math.random() * 7.5;
           const size = 4 + Math.random() * 11;
-          // Create jagged 3- or 4-vertex glass polygon
           const vertices = [];
           const vCount = i % 3 === 0 ? 4 : 3;
           for (let v = 0; v < vCount; v++) {
@@ -1373,7 +1369,6 @@
           });
         }
 
-        // Also add 2 intact gold cap/ring fragments
         state.shards.push({
           x: x,
           y: y - 16,
@@ -1435,17 +1430,15 @@
       function renderShatterLoop() {
         shatterCtx.clearRect(0, 0, shatterCanvas.width, shatterCanvas.height);
 
-        // Draw falling ball before impact if active
         if (state.fallingBallPreview && state.fallingBallPreview.img) {
           const fb = state.fallingBallPreview;
           shatterCtx.save();
           shatterCtx.translate(fb.x, fb.y);
           shatterCtx.rotate(fb.rot);
-          shatterCtx.drawImage(fb.img, -27, -34, 54, 68);
+          shatterCtx.drawImage(fb.img, -29, -37, 58, 74);
           shatterCtx.restore();
         }
 
-        // Draw flying glass shards
         for (let i = state.shards.length - 1; i >= 0; i--) {
           const s = state.shards[i];
           s.x += s.vx;
@@ -1454,7 +1447,6 @@
           s.rot += s.vRot;
           s.alpha -= s.decay;
 
-          // Bounce off floor
           if (s.y > shatterCanvas.height - 16 && s.vy > 0) {
             s.y = shatterCanvas.height - 16;
             s.vy = -s.vy * 0.35;
@@ -1519,6 +1511,64 @@
         controlPanel.style.pointerEvents = 'auto';
       }
 
+      // --- Auto-Trim Transparent Borders on Any Loaded PNG Tree so Tree Always Fills Full 86vh Height ---
+      function autoTrimTransparentPng(dataUrl, callback) {
+        const tempImg = new Image();
+        tempImg.onload = function () {
+          try {
+            const w = tempImg.naturalWidth || tempImg.width;
+            const h = tempImg.naturalHeight || tempImg.height;
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(tempImg, 0, 0);
+            const data = ctx.getImageData(0, 0, w, h).data;
+
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const a = data[(y * w + x) * 4 + 3];
+                if (a > 24) {
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+
+            if (maxX <= minX || maxY <= minY) {
+              callback(dataUrl, w, h);
+              return;
+            }
+
+            const cropW = maxX - minX + 1;
+            const cropH = maxY - minY + 1;
+            const padX = Math.round(cropW * 0.02);
+            const padTop = Math.round(cropH * 0.03);
+            const padBot = Math.round(cropH * 0.01);
+
+            const sx = Math.max(0, minX - padX);
+            const sy = Math.max(0, minY - padTop);
+            const sw = Math.min(w - sx, cropW + padX * 2);
+            const sh = Math.min(h - sy, cropH + padTop + padBot);
+
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = sw;
+            outCanvas.height = sh;
+            outCanvas.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
+            callback(outCanvas.toDataURL('image/png'), sw, sh);
+          } catch (err) {
+            callback(dataUrl, tempImg.naturalWidth || 500, tempImg.naturalHeight || 680);
+          }
+        };
+        tempImg.onerror = function () {
+          callback(dataUrl, 500, 680);
+        };
+        tempImg.src = dataUrl;
+      }
+
       // --- 1. Setup Screen Controls & File Uploaders ---
       bgUploadBtn.addEventListener('click', function () {
         bgFileInput.click();
@@ -1559,12 +1609,16 @@
         if (!file) return;
         const reader = new FileReader();
         reader.onload = function (ev) {
-          state.customTreeUrl = ev.target.result;
-          treePreviewImg.src = state.customTreeUrl;
-          treeImage.src = state.customTreeUrl;
-          treeStatusBadge.textContent = 'Своя ёлка загружена';
-          treeStatusBadge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-amber-900/80 text-amber-200 border border-amber-400/40';
-          treeResetBtn.classList.remove('hidden');
+          // Automatically trim transparent borders so custom PNG trees scale to full 86vh height!
+          autoTrimTransparentPng(ev.target.result, function (trimmedUrl, cw, ch) {
+            state.customTreeUrl = trimmedUrl;
+            treePreviewImg.src = trimmedUrl;
+            treeImage.src = trimmedUrl;
+            treeContainer.style.aspectRatio = cw + ' / ' + ch;
+            treeStatusBadge.textContent = 'Своя ёлка загружена';
+            treeStatusBadge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-amber-900/80 text-amber-200 border border-amber-400/40';
+            treeResetBtn.classList.remove('hidden');
+          });
         };
         reader.readAsDataURL(file);
       });
@@ -1575,6 +1629,7 @@
         const defTree = defaultTreeAsset.getAttribute('src');
         treePreviewImg.src = defTree;
         treeImage.src = defTree;
+        treeContainer.style.aspectRatio = '500 / 680';
         treeStatusBadge.textContent = 'С декором и подарками';
         treeStatusBadge.className = 'text-[11px] px-2 py-0.5 rounded-md bg-emerald-900/70 text-emerald-300 border border-emerald-500/30';
         treeResetBtn.classList.add('hidden');
@@ -1631,6 +1686,10 @@
       // --- 2. Automatic PNG Tree Silhouette & Apex Detection ---
       function analyzeTreeSilhouette(imgEl, callback) {
         try {
+          const natW = imgEl.naturalWidth || 500;
+          const natH = imgEl.naturalHeight || 680;
+          treeContainer.style.aspectRatio = natW + ' / ' + natH;
+
           const canvas = document.createElement('canvas');
           const sampleW = 180;
           const sampleH = 240;
@@ -1638,28 +1697,8 @@
           canvas.height = sampleH;
           const ctx = canvas.getContext('2d');
 
-          const natW = imgEl.naturalWidth || 500;
-          const natH = imgEl.naturalHeight || 680;
-          const boxAspect = 500 / 680;
-          const imgAspect = natW / natH;
-
-          let drawW = sampleW;
-          let drawH = sampleH;
-          let offsetX = 0;
-          let offsetY = 0;
-
-          if (imgAspect > boxAspect) {
-            drawW = sampleW;
-            drawH = sampleH * (boxAspect / imgAspect);
-            offsetY = sampleH - drawH;
-          } else {
-            drawH = sampleH;
-            drawW = sampleW * (imgAspect / boxAspect);
-            offsetX = (sampleW - drawW) / 2;
-          }
-
           ctx.clearRect(0, 0, sampleW, sampleH);
-          ctx.drawImage(imgEl, offsetX, offsetY, drawW, drawH);
+          ctx.drawImage(imgEl, 0, 0, sampleW, sampleH);
           const imgData = ctx.getImageData(0, 0, sampleW, sampleH).data;
 
           let apexRow = -1;
@@ -1706,7 +1745,7 @@
           const totalHeightPct = ((bottomRow - apexRow) / sampleH) * 100;
 
           const foliageTopY = apexYPct + totalHeightPct * 0.08;
-          const foliageBottomY = apexYPct + totalHeightPct * 0.80;
+          const foliageBottomY = apexYPct + totalHeightPct * 0.81;
 
           const usableRows = rawRows.filter(function (r) {
             return r.yPct >= foliageTopY && r.yPct <= foliageBottomY && r.widthPct >= 12;
@@ -1714,7 +1753,7 @@
 
           state.treeProfile = {
             apexX: apexXPct,
-            apexY: Math.max(2.5, apexYPct + 1.5),
+            apexY: Math.max(2.0, apexYPct + 1.2),
             foliageTopY: foliageTopY,
             foliageBottomY: foliageBottomY,
             rows: usableRows.length > 5 ? usableRows : buildDefaultTriangleRows()
@@ -1722,9 +1761,9 @@
         } catch (err) {
           state.treeProfile = {
             apexX: 50,
-            apexY: 4.5,
-            foliageTopY: 11,
-            foliageBottomY: 79,
+            apexY: 3.5,
+            foliageTopY: 10,
+            foliageBottomY: 80,
             rows: buildDefaultTriangleRows()
           };
         }
@@ -1739,9 +1778,9 @@
 
       function buildDefaultTriangleRows() {
         const rows = [];
-        for (let y = 11; y <= 79; y += 1) {
-          const t = (y - 11) / (79 - 11);
-          const halfW = 7 + t * 37;
+        for (let y = 10; y <= 80; y += 1) {
+          const t = (y - 10) / (80 - 10);
+          const halfW = 7 + t * 38;
           rows.push({
             yPct: y,
             minXPct: 50 - halfW,
@@ -1755,7 +1794,7 @@
       function getRowBoundsAtY(yPct) {
         const rows = state.treeProfile.rows;
         if (!rows || !rows.length) {
-          const t = Math.max(0, Math.min(1, (yPct - 11) / 68));
+          const t = Math.max(0, Math.min(1, (yPct - 10) / 70));
           const hw = 8 + t * 36;
           return { minXPct: 50 - hw, maxXPct: 50 + hw, widthPct: hw * 2 };
         }
@@ -1821,21 +1860,21 @@
 
           if (spec.type === 'bell') {
             const bellPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            bellPath.setAttribute('d', 'M -1.5,0.8 C -1.5,-1.2 1.5,-1.2 1.5,0.8 L 2.1,2.2 L -2.1,2.2 Z');
+            bellPath.setAttribute('d', 'M -1.1,0.6 C -1.1,-0.9 1.1,-0.9 1.1,0.6 L 1.6,1.7 L -1.6,1.7 Z');
             bellPath.setAttribute('fill', '#fbbf24');
             bellPath.setAttribute('stroke', '#b45309');
-            bellPath.setAttribute('stroke-width', '0.25');
+            bellPath.setAttribute('stroke-width', '0.2');
 
             const clapper = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             clapper.setAttribute('cx', '0');
-            clapper.setAttribute('cy', '2.35');
-            clapper.setAttribute('r', '0.55');
+            clapper.setAttribute('cy', '1.85');
+            clapper.setAttribute('r', '0.42');
             clapper.setAttribute('fill', '#d97706');
 
             const bow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             bow.setAttribute('cx', '0');
-            bow.setAttribute('cy', '-0.8');
-            bow.setAttribute('r', '0.6');
+            bow.setAttribute('cy', '-0.65');
+            bow.setAttribute('r', '0.45');
             bow.setAttribute('fill', '#ef4444');
 
             g.appendChild(bellPath);
@@ -1843,33 +1882,33 @@
             g.appendChild(bow);
           } else if (spec.type === 'cane') {
             const caneBg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            caneBg.setAttribute('d', 'M -0.8,-0.4 C -0.8,-1.8 1.2,-1.8 1.2,-0.4 L 1.2,2.4');
+            caneBg.setAttribute('d', 'M -0.6,-0.3 C -0.6,-1.4 0.9,-1.4 0.9,-0.3 L 0.9,1.8');
             caneBg.setAttribute('fill', 'none');
             caneBg.setAttribute('stroke', '#ffffff');
-            caneBg.setAttribute('stroke-width', '0.85');
+            caneBg.setAttribute('stroke-width', '0.65');
             caneBg.setAttribute('stroke-linecap', 'round');
 
             const caneStripe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            caneStripe.setAttribute('d', 'M -0.8,-0.4 C -0.8,-1.8 1.2,-1.8 1.2,-0.4 L 1.2,2.4');
+            caneStripe.setAttribute('d', 'M -0.6,-0.3 C -0.6,-1.4 0.9,-1.4 0.9,-0.3 L 0.9,1.8');
             caneStripe.setAttribute('fill', 'none');
             caneStripe.setAttribute('stroke', '#ef4444');
-            caneStripe.setAttribute('stroke-width', '0.85');
-            caneStripe.setAttribute('stroke-dasharray', '0.7 0.7');
+            caneStripe.setAttribute('stroke-width', '0.65');
+            caneStripe.setAttribute('stroke-dasharray', '0.55 0.55');
             caneStripe.setAttribute('stroke-linecap', 'round');
 
             g.appendChild(caneBg);
             g.appendChild(caneStripe);
           } else {
             const flake = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            flake.setAttribute('d', 'M 0,-1.8 L 0,1.8 M -1.6,-0.9 L 1.6,0.9 M -1.6,0.9 L 1.6,-0.9');
+            flake.setAttribute('d', 'M 0,-1.3 L 0,1.3 M -1.1,-0.65 L 1.1,0.65 M -1.1,0.65 L 1.1,-0.65');
             flake.setAttribute('stroke', '#e0f2fe');
-            flake.setAttribute('stroke-width', '0.45');
+            flake.setAttribute('stroke-width', '0.35');
             flake.setAttribute('stroke-linecap', 'round');
 
             const centerGem = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
             centerGem.setAttribute('cx', '0');
             centerGem.setAttribute('cy', '0');
-            centerGem.setAttribute('r', '0.55');
+            centerGem.setAttribute('r', '0.42');
             centerGem.setAttribute('fill', '#38bdf8');
 
             g.appendChild(flake);
@@ -1880,14 +1919,14 @@
         });
       }
 
-      // --- 4. Multi-Tiered Adaptive Spiral Garlands ---
+      // --- 4. Multi-Tiered Adaptive Spiral Garlands (Delicate Fairy Lights Fitting Full Tree) ---
       function buildSpiralGarlandSvg() {
         garlandSvg.innerHTML = '';
         const topY = state.treeProfile.apexY + 3.0;
         const botY = state.treeProfile.foliageBottomY + 1.0;
 
-        const turns = 8.0;
-        const totalBulbs = 104;
+        const turns = 7.5;
+        const totalBulbs = 96;
         const points = [];
 
         for (let i = 0; i <= totalBulbs; i++) {
@@ -1903,23 +1942,23 @@
 
           const angle = progress * turns * Math.PI * 2;
           const xPct = centerX + Math.sin(angle) * halfSpan;
-          const catenarySag = Math.cos(angle) > 0 ? Math.cos(angle) * (1.8 * (1 - progress * 0.6)) : 0;
+          const catenarySag = Math.cos(angle) > 0 ? Math.cos(angle) * (1.7 * (1 - progress * 0.6)) : 0;
           const yPct = Math.min(botY + 1.5, yBase + catenarySag);
 
           points.push({ x: xPct, y: yPct, progress: progress });
         }
 
         const secondaryPoints = [];
-        for (let i = 0; i <= 72; i++) {
-          const progress = i / 72;
+        for (let i = 0; i <= 68; i++) {
+          const progress = i / 68;
           const yBase = botY - progress * (botY - topY);
           const row = getRowBoundsAtY(yBase);
           const branchSpan = Math.max(4, row.maxXPct - row.minXPct);
           const centerX = (row.minXPct + row.maxXPct) / 2;
           const halfSpan = Math.max(1.2, branchSpan * 0.39) * (1 - Math.pow(progress, 2.6) * 0.65);
-          const angle = -progress * 6.5 * Math.PI * 2 + 1.2;
+          const angle = -progress * 6.0 * Math.PI * 2 + 1.2;
           const xPct = centerX + Math.sin(angle) * halfSpan;
-          const yPct = yBase + (Math.cos(angle) > 0 ? Math.cos(angle) * 1.4 : 0);
+          const yPct = yBase + (Math.cos(angle) > 0 ? Math.cos(angle) * 1.3 : 0);
           secondaryPoints.push({ x: xPct, y: yPct });
         }
 
@@ -1933,8 +1972,8 @@
         tinselCord.setAttribute('fill', 'none');
         tinselCord.setAttribute('stroke', '#fbbf24');
         tinselCord.setAttribute('stroke-opacity', '0.28');
-        tinselCord.setAttribute('stroke-width', '0.5');
-        tinselCord.setAttribute('stroke-dasharray', '0.9 1.1');
+        tinselCord.setAttribute('stroke-width', '0.38');
+        tinselCord.setAttribute('stroke-dasharray', '0.8 1.0');
         tinselCord.style.transition = 'stroke-opacity 0.6s ease';
         garlandSvg.appendChild(tinselCord);
 
@@ -1949,8 +1988,8 @@
         cordPath.setAttribute('fill', 'none');
         cordPath.setAttribute('stroke', '#fde047');
         cordPath.setAttribute('stroke-opacity', '0.28');
-        cordPath.setAttribute('stroke-width', '0.6');
-        cordPath.setAttribute('stroke-dasharray', '1.4 1.2');
+        cordPath.setAttribute('stroke-width', '0.45');
+        cordPath.setAttribute('stroke-dasharray', '1.2 1.0');
         cordPath.style.transition = 'stroke-opacity 0.6s ease';
         garlandSvg.appendChild(cordPath);
 
@@ -1967,16 +2006,16 @@
           halo.setAttribute('class', 'bulb-halo');
           halo.setAttribute('cx', pt.x.toFixed(2));
           halo.setAttribute('cy', pt.y.toFixed(2));
-          halo.setAttribute('r', '2.5');
+          halo.setAttribute('r', '1.45');
           halo.setAttribute('fill', cHex);
 
           const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
           core.setAttribute('cx', pt.x.toFixed(2));
           core.setAttribute('cy', pt.y.toFixed(2));
-          core.setAttribute('r', '1.15');
+          core.setAttribute('r', '0.68');
           core.setAttribute('fill', '#ffffff');
           core.setAttribute('stroke', cHex);
-          core.setAttribute('stroke-width', '0.6');
+          core.setAttribute('stroke-width', '0.4');
 
           g.appendChild(halo);
           g.appendChild(core);
@@ -1984,15 +2023,19 @@
         });
       }
 
-      // --- 5. Distribute Photorealistic Empty Glass Ornaments Strictly Equal to N ---
+      // --- 5. Distribute Photorealistic Empty Glass Ornaments Scaled Proportionally to Tree Height ---
       function generateEmptyOrnaments(count) {
         ornamentsLayer.innerHTML = '';
         state.ornaments = [];
 
-        let ballW = 42;
-        if (count > 35) ballW = 28;
-        else if (count > 22) ballW = 33;
-        else if (count > 14) ballW = 37;
+        // Scale ball dimensions proportionally to actual rendered tree height on any resolution (1080p, 1440p, 4K)
+        const renderedTreeH = treeContainer.clientHeight || window.innerHeight * 0.85;
+        let heightRatio = 0.064;
+        if (count > 35) heightRatio = 0.044;
+        else if (count > 22) heightRatio = 0.050;
+        else if (count > 14) heightRatio = 0.056;
+
+        const ballW = Math.max(28, Math.min(72, Math.round(renderedTreeH * heightRatio)));
         const ballH = Math.round(ballW * 1.27);
 
         const rows = state.treeProfile.rows;
@@ -2127,7 +2170,7 @@
         }
       }
 
-      // --- 8. Interactive Fragile Glass Drag-and-Drop (Speed Check + Drop-Outside-Tree Shatter) ---
+      // --- 8. Interactive Fragile Glass Drag-and-Drop ---
       function setActiveSelectorColor(colorKey) {
         state.activeColor = colorKey;
         selectorCards.forEach(function (card) {
@@ -2247,7 +2290,7 @@
 
         if (dt >= 12) {
           const stepDist = Math.hypot(clientX - state.drag.lastX, clientY - state.drag.lastY);
-          const instSpeed = stepDist / dt; // px/ms
+          const instSpeed = stepDist / dt;
           state.drag.smoothedSpeed = state.drag.smoothedSpeed * 0.55 + instSpeed * 0.45;
 
           const vx = (clientX - state.drag.lastX) / dt;
@@ -2266,7 +2309,6 @@
           state.drag.hasMovedEnough = true;
         }
 
-        // Update live fragility speed gauge on the dragged ball
         const speedRatio = Math.min(1, state.drag.smoothedSpeed / MAX_SAFE_SPEED_PX_PER_MS);
         dragSpeedFill.style.width = Math.max(10, Math.round(speedRatio * 100)) + '%';
         if (speedRatio < 0.55) {
@@ -2279,7 +2321,6 @@
 
         dragGhost.style.transform = 'translate(-50%, -54%) scale(1.1) rotate(' + state.drag.tiltDeg.toFixed(1) + 'deg)';
 
-        // Check if user moved the ball TOO FAST -> Shatter mid-air!
         if (distFromStart > 42 && state.drag.smoothedSpeed > MAX_SAFE_SPEED_PX_PER_MS) {
           const brokenColor = state.drag.color;
           terminateDragWithoutFill();
@@ -2339,7 +2380,6 @@
         const dropX = e.clientX || state.drag.x;
         const dropY = e.clientY || state.drag.y;
 
-        // Check if released inside the selector control panel (just a click on the panel, not a failed carry)
         const panelRect = controlPanel.getBoundingClientRect();
         const releasedInsidePanel =
           dropX >= panelRect.left - 10 &&
@@ -2353,14 +2393,12 @@
           return;
         }
 
-        // If carefully carried to the tree and magnetized -> hang ornament on the tree!
         if (snappedId !== null) {
           const targetOrn = state.ornaments.find(function (o) { return o.id === snappedId; });
           if (targetOrn && !targetOrn.color) {
             fillOrnament(targetOrn, colorKey);
           }
         } else {
-          // Released before reaching the tree -> Ball falls down under gravity and shatters on the floor!
           animateFallingBallThenShatter(dropX, dropY, colorKey);
         }
       });
@@ -2370,7 +2408,7 @@
         terminateDragWithoutFill();
       });
 
-      // --- 9. Finale Sequence (Garland Lights Up -> Star Ignites & Stays on Tree -> Clone Flies to Center -> Pie Chart) ---
+      // --- 9. Finale Sequence ---
       function triggerFinaleSequence() {
         if (state.isAnimatingFinale) return;
         state.isAnimatingFinale = true;
@@ -2397,7 +2435,6 @@
 
         const garlandTotalDuration = bulbs.length * stepDelayMs + 120;
 
-        // STEP 2: Star ignites and stays permanently on the tree top
         scheduleTimer(function () {
           if (starMainPolygon) {
             starMainPolygon.setAttribute('fill', 'url(#starGoldGrad)');
@@ -2407,7 +2444,6 @@
           playStarBurstSound();
         }, garlandTotalDuration);
 
-        // STEP 3: 1s later, a glowing star projection flies to the screen center
         scheduleTimer(function () {
           const starRect = treeTopStar.getBoundingClientRect();
           const startCenterX = starRect.left + starRect.width / 2;
@@ -2432,13 +2468,11 @@
           flyingStarContainer.style.height = '280px';
         }, garlandTotalDuration + 1000);
 
-        // STEP 4: Morph enlarged star into circular pie chart
         scheduleTimer(function () {
           starMorphDisc.classList.add('morphed-circle');
           playStarBurstSound();
         }, garlandTotalDuration + 2100);
 
-        // STEP 5: Reveal full Pie Chart with Radial Gradient Center & Statistics Modal
         scheduleTimer(function () {
           flyingStarContainer.style.display = 'none';
           state.isAnimatingFinale = false;
@@ -2779,7 +2813,6 @@
         treePreviewImg.src = treeSrc;
         treeImage.src = treeSrc;
 
-        // Populate left-panel selector balls and modal legend balls with photorealistic PNGs
         document.getElementById('selectorBallGreen').style.backgroundImage = "url('" + state.ballAssets.green + "')";
         document.getElementById('selectorBallYellow').style.backgroundImage = "url('" + state.ballAssets.yellow + "')";
         document.getElementById('selectorBallRed').style.backgroundImage = "url('" + state.ballAssets.red + "')";
